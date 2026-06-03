@@ -388,7 +388,9 @@
           <strong>⚠️ Важно!</strong>
           Банк согласовывает договор 1-2 рабочих дней.
         </div>
-        <button class="done-btn" onclick="markDone(1)">✓ &nbsp;Выполнено</button>
+        <button class="done-btn" onclick="markDone(1)">
+   <span class="btn-text">Отметить как выполнено</span>
+   </button>
       </div>
     </div>
   </div>
@@ -429,7 +431,9 @@
           <strong>⚠️ Важно!</strong>
           Биометрия, сданная только в приложении, не подойдёт для выпуска УКЭП.
         </div>
-        <button class="done-btn" onclick="markDone(2)">✓ &nbsp;Выполнено</button>
+        <button class="done-btn" onclick="markDone(2)">
+   <span class="btn-text">Отметить как выполнено</span>
+   </button>
       </div>
     </div>
   </div>
@@ -459,7 +463,9 @@
         <div class="tip">
          <p>После подписания кредитной документации и выдачи кредита Ваша сделка в Банке завершена. Подписание ДДУ/ДКП с застройщиком происходит дистанционно в приложении.</p>
         </div>  
-        <button class="done-btn" onclick="markDone(3)">✓ &nbsp;Выполнено</button>
+        <button class="done-btn" onclick="markDone(3)">
+   <span class="btn-text">Отметить как выполнено</span>
+   </button>
       </div>
     </div>
   </div>
@@ -483,7 +489,9 @@
           Электронную регистрацию и госпошлину оплачивает застройщик. 
 Вы оплачиваете расходы по сделке в банке (Аккредитив/СБР, Страхование и тд.).
         </div>
-        <button class="done-btn" onclick="markDone(4)">✓ &nbsp;Выполнено</button>
+        <button class="done-btn" onclick="markDone(4)">
+   <span class="btn-text">Отметить как выполнено</span>
+   </button>
       </div>
     </div>
   </div>
@@ -502,7 +510,9 @@
       <div class="step-content">
         <p>После завершения шага по квартире вам направят отдельный договор на паркинг/кладовую.</p>
         <p>Процедура аналогична: документы подписываются застройщиком и направляются в Росреестр. Расходы на регистрацию — за застройщиком.</p>
-        <button class="done-btn" onclick="markDone(5)">✓ &nbsp;Выполнено</button>
+        <button class="done-btn" onclick="markDone(5)">
+   <span class="btn-text">Отметить как выполнено</span>
+   </button>
       </div>
     </div>
   </div>
@@ -528,7 +538,9 @@
           <strong>💸 Оплата за паркинг/кладовую</strong>
           По паркингу/кладовой оплату необходимо внести на расчетный счет застройщика, менеджер расскажет подробнее как это можно сделать.
         </div>
-        <button class="done-btn" onclick="markDone(6)">✓ &nbsp;Выполнено</button>
+        <button class="done-btn" onclick="markDone(6)">
+   <span class="btn-text">Отметить как выполнено</span>
+   </button>
       </div>
     </div>
   </div>
@@ -557,6 +569,15 @@
     state[n] = !state[n];
     const card = document.getElementById('step-' + n);
     card.classList.toggle('done', state[n]);
+     // изменение текста кнопки
+    const btn = card.querySelector('.done-btn');
+    const btnTextSpan = btn.querySelector('.btn-text');
+    if (state[n]) {
+    btnTextSpan.textContent = '✓ Выполнено';
+  } else {
+    btnTextSpan.textContent = 'Отметить как выполнено';
+  }
+
     updateProgress();
     if (state[n]) {
       setTimeout(() => {
